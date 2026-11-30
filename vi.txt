@@ -1,0 +1,13 @@
+vi
+
+echo "# jetayu-backend" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Chaks11/jetayu-backend.git
+git push -u origin main
+
+
+
+flutter run -d windows --dart-define-from-file=dart_defines.json

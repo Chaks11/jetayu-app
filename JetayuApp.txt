@@ -1,0 +1,31 @@
+The new version of the Google Places API gives you access to more than 200 million businesses and points of interest, including an expanded list of place details and types. Show users new place attributes such real-time data for EV charging stations, wheelchair accessible establishments, and whether a restaurant allows dogs. Updates also include an enhanced search experience, modern security with OAuth-based authentication, and simplifications to pricing.
+
+
+That's the Maps Platform pop-up offering to protect the auto-created key. Choose API restriction at the bottom of the list.
+
+Don't pick Websites, Android apps or iOS apps. Those are for keys used directly inside a website or mobile app, and yours will only live in your Azure backend.
+Don't pick IP addresses either. Your Flex Consumption Function App doesn't have fixed outbound IPs, so an IP restriction would block your own backend.
+
+AIzaSyBg3tBGZrnVlitNe6Bw7snd1Ou1MP8EX0s
+
+
+
+az functionapp config appsettings set -g rg-jetayu-dev -n func-jetayu-dev-cp --settings GOOGLE_PLACES_API_KEY="AIzaSyBg3tBGZrnVlitNe6Bw7snd1Ou1MP8EX0s" -o none
+
+https://func-jetayu-dev-cp-d9hdfmgxhkddf4cj.eastus2-01.azurewebsites.net/api/places?code=jWXGYfTScjZ6uZGsxTeXwdTZgo1rme90YEGETmMrq_X5AzFuc_m7nQ%3D%3D&city=Atlanta&stateCode=GA&countryCode=US&size=5
+
+https://func-jetayu-dev-cp-d9hdfmgxhkddf4cj.eastus2-01.azurewebsites.net/api/events?code=JRs9aTwDIBumgxqPNskMeiVALbbwjkeAvvMRL86oujUWAzFukTqTLw%3D%3D&city=Atlanta&stateCode=GA&countryCode=US&size=5
+
+https://func-jetayu-dev-cp-d9hdfmgxhkddf4cj.eastus2-01.azurewebsites.net/api/places/photo?code=cYEfXGFdTICErOYhBBIs2nK7-ctm8kGr84r8M42LkKOYAzFuN6XzNw%3D%3D
+
+
+FireBase
+firebase proj-id = jetayu-3a96f
+AIzaSyAmYKeDTe7kYtb0BpJwBMdGD1br-ACJQxE
+  apiKey: "AIzaSyAmYKeDTe7kYtb0BpJwBMdGD1br-ACJQxE",
+  authDomain: "jetayu-3a96f.firebaseapp.com",
+  projectId: "jetayu-3a96f",
+  storageBucket: "jetayu-3a96f.firebasestorage.app",
+  messagingSenderId: "938373800978",
+  appId: "1:938373800978:web:195ef410ade60cffb024cb",
+  measurementId: "G-8QS10NEKBH"
