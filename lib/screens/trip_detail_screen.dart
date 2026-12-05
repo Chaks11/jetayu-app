@@ -14,6 +14,7 @@ import '../widgets/schedule_activity.dart';
 import '../widgets/weather_card.dart';
 import 'activity_picker_screen.dart';
 import 'getting_there_screen.dart';
+import 'road_trip_screen.dart';
 import 'stays_screen.dart';
 
 /// "1 flight booked · 1 rental car" or a prompt when nothing is booked.
@@ -215,6 +216,16 @@ class TripDetailScreen extends StatelessWidget {
                         child: Text(
                           trip.flights.isEmpty && trip.cars.isEmpty ? 'Plan' : 'View',
                         ),
+                      ),
+                    ),
+                    divider(),
+                    ListTile(
+                      leading: Icon(Icons.directions_car_outlined, color: scheme.primary),
+                      title: const Text('Drive there'),
+                      subtitle: const Text('Route map with food, gas, pharmacy and more along the way'),
+                      trailing: TextButton(
+                        onPressed: () => openRoadTrip(context, to: trip.destination),
+                        child: const Text('Map'),
                       ),
                     ),
                     divider(),

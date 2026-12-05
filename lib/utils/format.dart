@@ -84,6 +84,14 @@ String moneyLabel(double amount, {String? currency}) {
   return '${currencySymbol(currency)}$whole';
 }
 
+/// With cents, for prices that aren't whole dollars ("$29.99").
+String exactMoneyLabel(double amount, {String? currency}) {
+  if (amount == amount.roundToDouble()) return moneyLabel(amount, currency: currency);
+  final parts = amount.toStringAsFixed(2).split('.');
+  final whole = parts[0].replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
+  return '${currencySymbol(currency)}$whole.${parts[1]}';
+}
+
 /// One-line summary used on trip cards.
 String tripSummary(Trip trip) {
   final dates = trip.hasDates

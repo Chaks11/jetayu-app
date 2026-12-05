@@ -7,6 +7,7 @@ import '../state/trip_store.dart';
 import '../utils/format.dart';
 import '../widgets/common.dart';
 import '../widgets/destination_field.dart';
+import 'road_trip_screen.dart';
 import 'trip_detail_screen.dart';
 
 const _monthNames = [
@@ -335,7 +336,8 @@ class _IdeasList extends StatelessWidget {
                 message: 'No ideas in that range. Try "Road trip" or "Fly anywhere".',
               )
             else
-              for (final idea in result.ideas) _IdeaCard(idea: idea, onPlan: onPlan),
+              for (final idea in result.ideas)
+                _IdeaCard(idea: idea, onPlan: onPlan, from: result.fromLabel ?? tripStore.homeCity),
             if (result.note != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -352,9 +354,12 @@ class _IdeasList extends StatelessWidget {
 }
 
 class _IdeaCard extends StatelessWidget {
-  const _IdeaCard({required this.idea, required this.onPlan});
+  const _IdeaCard({required this.idea, required this.onPlan, this.from});
   final TripIdea idea;
   final ValueChanged<TripIdea> onPlan;
+
+  /// Where the user drives from, for "Route & stops" on drive ideas.
+  final String? from;
 
   @override
   Widget build(BuildContext context) {
@@ -446,10 +451,23 @@ class _IdeaCard extends StatelessWidget {
             ],
             Align(
               alignment: Alignment.centerRight,
-              child: FilledButton.tonalIcon(
-                onPressed: () => onPlan(i),
-                icon: const Icon(Icons.add_location_alt_outlined, size: 18),
-                label: const Text('Plan this trip'),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.end,
+                children: [
+                  if (hours != null)
+                    OutlinedButton.icon(
+                      onPressed: () => openRoadTrip(context, from: from, to: i.label),
+                      icon: const Icon(Icons.directions_car_outlined, size: 18),
+                      label: const Text('Route & stops'),
+                    ),
+                  FilledButton.tonalIcon(
+                    onPressed: () => onPlan(i),
+                    icon: const Icon(Icons.add_location_alt_outlined, size: 18),
+                    label: const Text('Plan this trip'),
+                  ),
+                ],
               ),
             ),
           ],

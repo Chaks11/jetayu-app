@@ -109,7 +109,7 @@ class _PlusScreenState extends State<PlusScreen> with WidgetsBindingObserver {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final pct = s.savingsPercent;
-    final fee = moneyLabel(s.price, currency: s.currency);
+    final fee = exactMoneyLabel(s.price, currency: s.currency);
     final saving = widget.savingOnThisStay;
 
     Widget perk(IconData icon, String title, String body) => Padding(
@@ -247,7 +247,7 @@ class _PlusScreenState extends State<PlusScreen> with WidgetsBindingObserver {
             title: Text(s.cancelAtPeriodEnd ? 'Membership ends' : 'Renews'),
             subtitle: Text(
               renews == null ? '—' : '${renews.month}/${renews.day}/${renews.year}'
-                  '${s.cancelAtPeriodEnd ? '' : ' · ${moneyLabel(s.price, currency: s.currency)}'}',
+                  '${s.cancelAtPeriodEnd ? '' : ' · ${exactMoneyLabel(s.price, currency: s.currency)}'}',
             ),
           ),
         ),
