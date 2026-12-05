@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
+import '../widgets/brand.dart';
 
 /// Asks the user to sign in only when they need to (booking, member
 /// prices). Returns true once signed in. Builds without FIREBASE_API_KEY
@@ -130,15 +131,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        'jetayu',
-                        textAlign: TextAlign.center,
-                        style: text.displaySmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 0.5,
-                          color: scheme.primary,
-                        ),
-                      ),
+                      const Center(child: JetayuLogo(size: 36)),
                       const SizedBox(height: 8),
                       Text(
                         widget.reason ??

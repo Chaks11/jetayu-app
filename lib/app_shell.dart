@@ -8,6 +8,7 @@ import 'screens/stay_checkout_screen.dart' show VerifyEmailDialog;
 import 'screens/stays_screen.dart';
 import 'services/auth_service.dart';
 import 'widgets/account_button.dart';
+import 'widgets/brand.dart';
 
 class _Destination {
   const _Destination(this.label, this.icon);
@@ -37,10 +38,7 @@ class AppShell extends StatelessWidget {
       length: _destinations.length,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(
-            'jetayu',
-            style: TextStyle(fontWeight: FontWeight.w600, letterSpacing: 0.5),
-          ),
+          title: const JetayuLogo(),
           actions: const [AccountButton()],
           bottom: TabBar(
             isScrollable: wide,
