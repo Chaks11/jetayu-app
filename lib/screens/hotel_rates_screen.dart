@@ -272,6 +272,7 @@ class _RateTile extends StatelessWidget {
                     ? Icon(Icons.storefront_outlined, color: scheme.primary)
                     : Image.network(
                         r.logo!,
+                        webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                         fit: BoxFit.contain,
                         errorBuilder: (context, error, stackTrace) =>
                             Icon(Icons.storefront_outlined, color: scheme.primary),

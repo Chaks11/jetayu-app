@@ -638,6 +638,7 @@ class _OfferCard extends StatelessWidget {
                     ? Icon(Icons.flight, color: scheme.primary)
                     : Image.network(
                         o.logo!,
+                        webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                         errorBuilder: (context, error, stackTrace) =>
                             Icon(Icons.flight, color: scheme.primary),
                       ),
@@ -1185,6 +1186,7 @@ class _CarCard extends StatelessWidget {
                   ? Icon(Icons.directions_car, size: 40, color: scheme.primary)
                   : Image.network(
                       r.image!,
+                      webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) =>
                           Icon(Icons.directions_car, size: 40, color: scheme.primary),

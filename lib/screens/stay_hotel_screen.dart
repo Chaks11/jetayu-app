@@ -214,6 +214,7 @@ class _StayHotelScreenState extends State<StayHotelScreen> {
                         aspectRatio: 4 / 3,
                         child: Image.network(
                           images[i],
+                          webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) => Container(
                             color: scheme.primaryContainer,

@@ -646,6 +646,7 @@ class _EventImage extends StatelessWidget {
             ? fallback
             : Image.network(
                 url!,
+                webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => fallback,
               ),

@@ -532,6 +532,7 @@ class _StayCard extends StatelessWidget {
                       ? _placeholder(scheme)
                       : Image.network(
                           h.imageUrl!,
+                          webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) =>
                               _placeholder(scheme),

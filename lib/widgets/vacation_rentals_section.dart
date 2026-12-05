@@ -123,6 +123,7 @@ class _VacationRentalsSectionState extends State<VacationRentalsSection> {
                                     )
                                   : Image.network(
                                       r.imageUrl!,
+                                      webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                                       fit: BoxFit.cover,
                                       errorBuilder: (context, error, stackTrace) => Container(
                                         color: scheme.primaryContainer,

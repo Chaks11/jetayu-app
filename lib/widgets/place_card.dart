@@ -359,6 +359,7 @@ class _PlacePhotoViewState extends State<PlacePhotoView> {
           if (url == null) return fallback;
           return Image.network(
             url,
+            webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) => fallback,
           );
