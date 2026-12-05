@@ -29,7 +29,11 @@ Future<bool> ensureSignedIn(BuildContext context, {String? reason}) async {
 
 /// Email + password sign-in and account creation.
 class SignInScreen extends StatefulWidget {
-  const SignInScreen({super.key, this.reason});
+  const SignInScreen({super.key, this.reason, this.isGate = false});
+
+  /// Shown as the app's first screen (private beta): no "Not now", and the
+  /// app opens by itself once signed in.
+  final bool isGate;
 
   /// Why we're asking, e.g. "Sign in to book this room."
   final String? reason;
@@ -70,7 +74,7 @@ class _SignInScreenState extends State<SignInScreen> {
       } else {
         await authService.signIn(_email.text, _password.text);
       }
-      if (mounted) {
+      if (mounted && !widget.isGate) {
         Navigator.of(context).pop(true);
         return;
       }
@@ -105,13 +109,15 @@ class _SignInScreenState extends State<SignInScreen> {
     final text = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: 'Not now',
-          icon: const Icon(Icons.close),
-          onPressed: () => Navigator.of(context).pop(false),
-        ),
-      ),
+      appBar: widget.isGate
+          ? null
+          : AppBar(
+              leading: IconButton(
+                tooltip: 'Not now',
+                icon: const Icon(Icons.close),
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+            ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(

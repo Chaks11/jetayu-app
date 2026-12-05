@@ -49,4 +49,9 @@ class ApiConfig {
 
   /// Whether the app has what it needs to call the backend.
   static bool get isConfigured => isLocal || functionKey.isNotEmpty;
+
+  /// Private beta build: the app opens on sign-in, and only people on the
+  /// backend's invite list (JETAYU_BETA_USERS) get in. Turn on with
+  /// "JETAYU_PRIVATE_BETA": "true" in dart_defines.json.
+  static const bool privateBeta = bool.fromEnvironment('JETAYU_PRIVATE_BETA');
 }
