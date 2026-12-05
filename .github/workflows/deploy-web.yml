@@ -1,0 +1,65 @@
+# Builds the jetayu Flutter web app and deploys it to Azure Static Web Apps
+# (jetayugo.com) on every push to main. Run it by hand from the Actions tab
+# with "Run workflow".
+#
+# Repository secrets needed (GitHub > Settings > Secrets and variables > Actions):
+#   AZURE_STATIC_WEB_APPS_API_TOKEN  deployment token of the Static Web App
+#   JETAYU_FUNCTION_KEY              same value as in your dart_defines.json
+#   FIREBASE_API_KEY                 same value as in your dart_defines.json
+# Optional:
+#   MAP_TILES_URL, MAP_TILES_ATTRIBUTION  map tile provider for road trips
+
+name: Deploy jetayu web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Write build settings (from secrets, never committed)
+        env:
+          JETAYU_FUNCTION_KEY: ${{ secrets.JETAYU_FUNCTION_KEY }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          MAP_TILES_URL: ${{ secrets.MAP_TILES_URL }}
+          MAP_TILES_ATTRIBUTION: ${{ secrets.MAP_TILES_ATTRIBUTION }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          settings = {
+              "JETAYU_FUNCTION_KEY": os.environ["JETAYU_FUNCTION_KEY"],
+              "FIREBASE_API_KEY": os.environ["FIREBASE_API_KEY"],
+              "JETAYU_PRIVATE_BETA": "true",
+          }
+          for name in ("MAP_TILES_URL", "MAP_TILES_ATTRIBUTION"):
+              if os.environ.get(name):
+                  settings[name] = os.environ[name]
+          json.dump(settings, open("dart_defines.json", "w"))
+          PY
+
+      - run: flutter pub get
+
+      - run: flutter build web --release --dart-define-from-file=dart_defines.json
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: build/web
+          skip_app_build: true
+          skip_api_build: true

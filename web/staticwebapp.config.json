@@ -1,0 +1,20 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/assets/*", "/canvaskit/*", "/icons/*", "*.{js,json,wasm,png,jpg,jpeg,svg,ico,webp,otf,ttf,woff,woff2,css,map}"]
+  },
+  "routes": [
+    { "route": "/index.html", "headers": { "cache-control": "no-cache" } },
+    { "route": "/flutter_service_worker.js", "headers": { "cache-control": "no-cache" } },
+    { "route": "/flutter_bootstrap.js", "headers": { "cache-control": "no-cache" } }
+  ],
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(self)"
+  },
+  "mimeTypes": {
+    ".wasm": "application/wasm"
+  }
+}
