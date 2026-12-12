@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jetayu go: plan trips, compare hotel prices, see every stop on the drive</title>
+  <meta name="description" content="jetayu go suggests places for the month you travel, plans your days around traffic, shows hotel prices from other sites next to ours, and maps gas, food and rest stops along your drive.">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="jetayu go">
+  <meta property="og:description" content="Plan the trip. Compare the price. Know the road.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jetayugo.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Poppins:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="tile" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#1E3A8A"/>
+        <stop offset="1" stop-color="#0EA5E9"/>
+      </linearGradient>
+      <symbol id="falcon" viewBox="0 0 100 100">
+        <rect width="100" height="100" rx="22.7" fill="url(#tile)"/>
+        <polygon points="18,30 52,60 40,64" fill="#9fd3ff"/>
+        <polygon points="20,74 58,58 80,52" fill="#ffffff"/>
+        <polygon points="20,74 80,52 60,70" fill="#cfe9ff"/>
+        <polygon points="80,52 91,57 79,58" fill="#FFB020"/>
+        <polygon points="44,62 72,12 64,58" fill="#ffffff"/>
+        <polygon points="44,62 64,58 56,52" fill="#e6f4ff"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="jetayu go home">
+        <svg aria-hidden="true"><use href="#falcon"/></svg>
+        <span>jetayu<span class="go">go</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#prices">Prices</a>
+        <a href="#plus">jetayu+</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <a class="btn btn-primary" href="/app/">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Plan the trip. Compare the price. Know the road.</h1>
+          <p class="hero-lede">jetayu go suggests places that are good in the month you travel, plans your days around traffic, shows other sites' hotel prices next to ours, and maps gas, food and rest stops along your drive.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/app/">Sign in</a>
+            <a class="btn btn-quiet" href="#how">See how it works</a>
+          </div>
+          <p class="beta-note">jetayu go is in private beta. If you've been invited, sign in with the email address the invite went to.</p>
+        </div>
+
+        <figure class="trip-card" aria-label="Example road trip from Atlanta to Key West with the next stops along the way">
+          <div class="trip-map">
+            <svg viewBox="0 0 560 330" role="img" aria-labelledby="map-title">
+              <title id="map-title">Route from Atlanta, Georgia to Key West, Florida, with four stops marked in the next 25 miles</title>
+              <g stroke="#ffffff" stroke-width="6" fill="none" opacity="0.9">
+                <path d="M0 110 H560"/>
+                <path d="M0 230 C140 220 300 250 560 210"/>
+                <path d="M120 0 V330"/>
+                <path d="M360 0 C350 120 380 220 370 330"/>
+              </g>
+              <g stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.8">
+                <path d="M0 60 C120 70 220 40 330 52 S 500 70 560 64"/>
+                <path d="M230 0 V330"/>
+                <path d="M470 0 C460 110 480 200 470 330"/>
+                <path d="M0 290 H560"/>
+              </g>
+              <path d="M64 64 C150 60 175 138 250 160" stroke="#FFB020" stroke-width="18" stroke-linecap="round" fill="none" opacity="0.35"/>
+              <path class="route-line" pathLength="1" d="M64 64 C150 60 175 138 250 160 S 380 190 420 240 S 480 296 510 300" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <circle cx="64" cy="64" r="11" fill="#1E3A8A"/>
+              <circle cx="64" cy="64" r="4.5" fill="#ffffff"/>
+              <circle cx="510" cy="300" r="9" fill="#ffffff" stroke="#1E3A8A" stroke-width="4"/>
+              <g font-family="Figtree, sans-serif" font-size="18" font-weight="600" fill="#12204f">
+                <text x="84" y="42">Atlanta, GA</text>
+                <text x="418" y="285" text-anchor="end">Key West, FL</text>
+              </g>
+              <g>
+                <g class="stop-pin"><path d="M128 78 c0 -9 7 -15 13 -15 s13 6 13 15 c0 9 -13 20 -13 20 s-13 -11 -13 -20z" fill="#FFB020" stroke="#ffffff" stroke-width="2.5"/><circle cx="141" cy="77" r="4.5" fill="#ffffff"/></g>
+                <g class="stop-pin"><path d="M168 108 c0 -9 7 -15 13 -15 s13 6 13 15 c0 9 -13 20 -13 20 s-13 -11 -13 -20z" fill="#FFB020" stroke="#ffffff" stroke-width="2.5"/><circle cx="181" cy="107" r="4.5" fill="#ffffff"/></g>
+                <g class="stop-pin"><path d="M197 130 c0 -9 7 -15 13 -15 s13 6 13 15 c0 9 -13 20 -13 20 s-13 -11 -13 -20z" fill="#FFB020" stroke="#ffffff" stroke-width="2.5"/><circle cx="210" cy="129" r="4.5" fill="#ffffff"/></g>
+                <g class="stop-pin"><path d="M232 146 c0 -9 7 -15 13 -15 s13 6 13 15 c0 9 -13 20 -13 20 s-13 -11 -13 -20z" fill="#FFB020" stroke="#ffffff" stroke-width="2.5"/><circle cx="245" cy="145" r="4.5" fill="#ffffff"/></g>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="trip-panel">
+            <div class="trip-head">
+              <h3>Stops in the next 25 miles</h3>
+              <span>Atlanta to Key West, 765 mi</span>
+            </div>
+            <div class="window" aria-hidden="true"><span>10 mi</span><span class="on">25 mi</span><span>50 mi</span></div>
+            <ul class="stops">
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M14 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V8l-3-3M7 8h4"/></svg></span>
+                <span><b>Gas station</b><small>0.2 mi off the route, open now</small></span>
+                <span class="mi">4 mi</span>
+              </li>
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 7h3v11"/></svg></span>
+                <span><b>Southern diner</b><small>Your preferred cuisine</small></span>
+                <span class="mi">9 mi</span>
+              </li>
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 2v3M12 2v3"/></svg></span>
+                <span><b>Coffee</b><small>Drive-through</small></span>
+                <span class="mi">13 mi</span>
+              </li>
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+                <span><b>EV charging</b><small>4 fast chargers</small></span>
+                <span class="mi">21 mi</span>
+              </li>
+            </ul>
+            <p class="example-note">Example trip. In the app, the stops come from live map data for your own route.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="flow" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-title">One app for the whole trip</h2>
+          <p>Most travel sites start at the booking. jetayu go starts at "where should we go?" and stays with you until you're on the road.</p>
+        </div>
+        <ol class="legs">
+          <li class="leg">
+            <span class="leg-mark">1</span>
+            <h3>Find a place</h3>
+            <p>Pick the kind of trip and the month. Get ideas that are in season then, from weekend drives to places worth a flight.</p>
+          </li>
+          <li class="leg">
+            <span class="leg-mark">2</span>
+            <h3>Plan each day</h3>
+            <p>Add sights and events. jetayu go suggests how long each visit takes and warns you when traffic makes a plan too tight.</p>
+          </li>
+          <li class="leg">
+            <span class="leg-mark">3</span>
+            <h3>Choose a stay</h3>
+            <p>See hotels and vacation rentals with photos, then compare our price with Expedia, Booking.com and other sites in one table.</p>
+          </li>
+          <li class="leg">
+            <span class="leg-mark">4</span>
+            <h3>Drive there</h3>
+            <p>Follow your route on a map with the next gas, food, coffee, charging and rest stops, 10, 25 or 50 miles ahead.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="prices" id="prices" aria-labelledby="prices-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="prices-title">Our price, next to everyone else's</h2>
+          <p>We show what other sites charge for the same hotel and dates, right beside our own price. If another site is cheaper, you'll see that too, with a link to book there.</p>
+          <p>Our prices are competitive, and jetayu+ members get member prices on top.</p>
+        </div>
+
+        <figure class="compare" aria-label="Example price comparison">
+          <div class="compare-head">
+            <b>Example hotel, 2 nights</b>
+            <small>Example prices for illustration. Real prices change by hotel and date.</small>
+          </div>
+          <table>
+            <thead>
+              <tr><th scope="col">Where</th><th scope="col">Total with taxes</th></tr>
+            </thead>
+            <tbody>
+              <tr class="member"><td>jetayu go<span class="tag">jetayu+</span></td><td>$296</td></tr>
+              <tr><td>Booking.com</td><td>$312</td></tr>
+              <tr class="ours"><td>jetayu go</td><td>$318</td></tr>
+              <tr><td>Expedia</td><td>$331</td></tr>
+              <tr><td>Hotels.com</td><td>$335</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </div>
+    </section>
+
+    <section class="plus" id="plus" aria-labelledby="plus-title">
+      <div class="wrap">
+        <div>
+          <h2 id="plus-title">jetayu+</h2>
+          <p>A yearly membership for people who travel more than once a year. Members get lower member prices on hotels booked through jetayu go. Membership opens when hotel booking goes live.</p>
+        </div>
+        <div class="price">$29.99 <small>a year</small></div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Who can use jetayu go right now?</summary>
+            <p>We're in a small private beta. If someone invited you, sign in with the email address they invited. Everyone else will be able to join when we open up.</p>
+          </details>
+          <details>
+            <summary>Is it free?</summary>
+            <p>Yes. Planning, ideas, road trips and price comparison are free. jetayu+ is an optional yearly membership for member hotel prices.</p>
+          </details>
+          <details>
+            <summary>Can I book hotels on jetayu go today?</summary>
+            <p>Not yet. During the beta, hotel booking runs in test mode and no real reservation is made. Use the price comparison to book on the site you prefer.</p>
+          </details>
+          <details>
+            <summary>Does it work on my phone?</summary>
+            <p>Yes. jetayu go works in any modern browser on phones, tablets and computers. iPhone and Android apps are on the way.</p>
+          </details>
+          <details>
+            <summary>Where do the hotel prices and stops come from?</summary>
+            <p>Our own prices come from our hotel booking partner. Other sites' prices come from Google Hotels data. Places and stops along your route come from Google Maps data.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="jetayu go home">
+        <svg aria-hidden="true"><use href="#falcon"/></svg>
+        <span>jetayu<span class="go">go</span></span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="/app/">Sign in</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="mailto:hello@jetayugo.com">Contact</a>
+      </nav>
+      <p class="legal">&copy; 2026 jetayu go. Expedia, Booking.com and Hotels.com are trademarks of their owners and are shown only to compare prices.</p>
+    </div>
+  </footer>
+</body>
+</html>

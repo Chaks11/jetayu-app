@@ -1,6 +1,9 @@
-# Builds the jetayu Flutter web app and deploys it to Azure Static Web Apps
-# (jetayugo.com) on every push to main. Run it by hand from the Actions tab
-# with "Run workflow".
+# Builds jetayugo.com and deploys it to Azure Static Web Apps on every push to
+# main. Run it by hand from the Actions tab with "Run workflow".
+#
+# What goes where on the site:
+#   /        the website: home page, privacy, terms (the site/ folder)
+#   /app/    the jetayu go Flutter app
 #
 # Repository secrets needed (GitHub > Settings > Secrets and variables > Actions):
 #   AZURE_STATIC_WEB_APPS_API_TOKEN  deployment token of the Static Web App
@@ -53,13 +56,19 @@ jobs:
 
       - run: flutter pub get
 
-      - run: flutter build web --release --dart-define-from-file=dart_defines.json
+      - run: flutter build web --release --base-href /app/ --dart-define-from-file=dart_defines.json
+
+      - name: Put the website and the app together
+        run: |
+          mkdir -p dist
+          cp -r site/. dist/
+          cp -r build/web dist/app
 
       - name: Deploy to Azure Static Web Apps
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           action: upload
-          app_location: build/web
+          app_location: dist
           skip_app_build: true
           skip_api_build: true

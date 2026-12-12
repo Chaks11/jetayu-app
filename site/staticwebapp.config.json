@@ -1,0 +1,24 @@
+{
+  "navigationFallback": {
+    "rewrite": "/app/index.html",
+    "exclude": ["/assets/*", "/app/assets/*", "/app/canvaskit/*", "/app/icons/*", "*.{js,json,wasm,png,jpg,jpeg,svg,ico,webp,otf,ttf,woff,woff2,css,map,txt,xml}"]
+  },
+  "routes": [
+    { "route": "/app", "redirect": "/app/", "statusCode": 301 },
+    { "route": "/index.html", "headers": { "cache-control": "no-cache" } },
+    { "route": "/flutter_service_worker.js", "headers": { "cache-control": "no-cache" } },
+    { "route": "/app/index.html", "headers": { "cache-control": "no-cache" } },
+    { "route": "/app/flutter_service_worker.js", "headers": { "cache-control": "no-cache" } },
+    { "route": "/app/flutter_bootstrap.js", "headers": { "cache-control": "no-cache" } },
+    { "route": "/app/manifest.json", "headers": { "cache-control": "no-cache" } }
+  ],
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(self)"
+  },
+  "mimeTypes": {
+    ".wasm": "application/wasm"
+  }
+}
